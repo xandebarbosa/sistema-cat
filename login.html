@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login e Verificação de Credencial</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ae617d, #f1d4da);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+
+  h2 {
+    color: #ae617d;
+    margin-bottom: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+
+  .form-group label {
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .form-group input, 
+  .form-group select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: 0.3s;
+    outline: none;
+  }
+
+  .form-group input:focus, 
+  .form-group select:focus {
+    border-color: #ae617d;
+    box-shadow: 0 0 6px rgba(174, 97, 125, 0.5);
+  }
+
+  .btn-login, .btn-check {
+    background: #ae617d;
+    color: #fff;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+  }
+
+  .btn-login:hover, .btn-check:hover {
+    background: #934d67;
+  }
+
+  .resultado {
+    margin-top: 1rem;
+    font-weight: bold;
+    color: #333;
+  }
+
+  /* Escondemos a seção de credencial inicialmente */
+  #credencialSection {
+    display: none;
+  }
+</style>
+</head>
+<body>
+<!-- <header>
+    <img src="logo do site.png" alt="Logo da Startup" class="logo">
+    <h1>AMINA</h1>
+    <p class="slogan">"Com AMINA, você não está sozinha."</p>
+    <nav>
+      <button class="menu-toggle" onclick="document.querySelector('.menu').classList.toggle('show')">☰</button>
+      <div class="menu">
+        <a href="login.html">Login</a>
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="contato.html">Contato</a>
+        <a href="IA.html">AMINA sua amiga</a>
+      </div>
+    </nav>
+</header> -->
+<div class="container">
+  <!-- Tela de Login -->
+  <div id="loginSection">
+    <h2>Login Profissional</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="username">Usuário</label>
+        <input type="text" id="username" placeholder="Digite seu usuário" autocomplete="off" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input type="password" id="password" placeholder="Digite sua senha" autocomplete="off" required>
+      </div>
+      <div class="form-group">
+        <label for="role">Selecione sua função</label>
+        <select id="role" required>
+          <option value="">-- Selecione --</option>
+          <option value="usuario">Usuário</option>
+          <option value="saude">Assistente de Saúde Mental</option>
+          <option value="juridico">Assistente da Área Jurídica</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-login">Entrar</button>
+    </form>
+  </div>
+
+  <!-- Seção de Verificação de Credencial -->
+  <div id="credencialSection">
+    <h2>Verificação de Credencial Profissional</h2>
+    <form id="credForm">
+      <div class="form-group">
+        <label for="tipo">Tipo de Profissional</label>
+        <select id="tipo" required>
+          <option value="">-- Selecione --</option>
+          <option value="saude">Assistente de Saúde Mental</option>
+          <option value="juridico">Assistente da Área Jurídica</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="credencial">Número da Credencial</label>
+        <input type="text" id="credencial" placeholder="Ex: CRM-12345 ou OAB-67890" autocomplete="off" required>
+      </div>
+      <button type="submit" class="btn-check">Verificar</button>
+    </form>
+    <p class="resultado" id="resultado"></p>
+  </div>
+</div>
+
+<script>
+  // "Banco de dados" simulado
+  const profissionais = {
+    saude: ["CRM-12345", "CRM-67890", "SAUDE-001"],
+    juridico: ["OAB-45678", "OAB-98765", "JUR-999"]
+  };
+
+  // Login
+  document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const role = document.getElementById("role").value;
+
+    if(role === "usuario"){
+      alert("Bem-vindo, Usuário!");
+      return;
+    } 
+    else if(role === "saude" || role === "juridico"){
+      // Mostra seção de credencial e define tipo automaticamente
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("credencialSection").style.display = "block";
+      document.getElementById("tipo").value = role;
+    } 
+    else {
+      alert("Selecione uma função válida!");
+    }
+  });
+
+  // Verificação de credencial
+  document.getElementById("credForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const tipo = document.getElementById("tipo").value;
+    const credencial = document.getElementById("credencial").value.trim();
+    const resultado = document.getElementById("resultado");
+
+    if(tipo === "" || credencial === ""){
+      resultado.style.color = "red";
+      resultado.textContent = "⚠️ Preencha todos os campos.";
+      return;
+    }
+
+    if(profissionais[tipo].includes(credencial)){
+      resultado.style.color = "green";
+      resultado.textContent = "✅ Credencial válida. Acesso permitido.";
+    } else {
+      resultado.style.color = "red";
+      resultado.textContent = "❌ Credencial inválida ou não encontrada.";
+    }
+  });
+</script>
+
+</body>
+</html>

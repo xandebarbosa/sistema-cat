@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços - AMINA</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <style>
+  
+/* ---------- Cartões ---------- */
+main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.card-link {
+  text-decoration: none;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card h2 {
+  font-size: 1.3rem;
+  color: #ae617d;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+
+  </style>
+</head>
+<body>
+<header>
+    <img src="logo do site.png" alt="Logo da Startup" class="logo">
+    <h1>Serviços</h1>
+    <p class="slogan">"Com AMINA, você não está sozinha."</p>
+    <nav>
+      <button class="menu-toggle" onclick="document.querySelector('.menu').classList.toggle('show')">☰</button>
+      <div class="menu">
+        <a href="login.html">Login</a>
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="contato.html">Contato</a>
+        <a href="IA.html">AMINA sua amiga</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cards">
+      <a href="apoio-psicologico.html" class="card-link">
+        <div class="card">
+          <h2>Apoio Psicológico</h2>
+          <p>Conexão com psicólogas voluntárias para atendimentos gratuitos e sigilosos.</p>
+        </div>
+      </a>
+
+      <a href="orientacao-juridica.html" class="card-link">
+        <div class="card">
+          <h2>Orientação Jurídica</h2>
+          <p>Informações sobre direitos da mulher e acesso a advogadas voluntárias.</p>
+        </div>
+      </a>
+
+      <a href="denuncia-anonima.html" class="card-link">
+        <div class="card">
+          <h2>Denúncia Anônima</h2>
+          <p>Canal direto com a Delegacia da Mulher para denúncias anônimas e seguras.</p>
+        </div>
+      </a>
+
+      <a href="assistente-virtual.html" class="card-link">
+        <div class="card">
+          <h2>Assistente Virtual</h2>
+          <p>IA treinada para entender sua situação e oferecer orientação adequada.</p>
+        </div>
+      </a>
+
+      <a href="vagas.html" class="card-link">
+        <div class="card">
+          <h2>Vagas de Emprego</h2>
+          <p>Parcerias com empresas que oferecem vagas para mulheres em recomeço.</p>
+        </div>
+      </a>
+
+      <a href="rede-apoio.html" class="card-link">
+        <div class="card">
+          <h2>Rede de Apoio</h2>
+          <p>Espaço seguro para conversar com outras mulheres e compartilhar vivências.</p>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 AMINA</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* ===== Variáveis de Cores ===== */ 
+:root {
+  --cor-primaria: #ae617d;
+  --cor-secundaria: #ebe6db;
+  --cor-escura: #4a2b3d;
+  --cor-clara: #ffffff;
+  --cor-hover: #7b2d57;
+}
+
+/* ===== Estilos Gerais ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cor-secundaria);
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
+  color: var(--cor-escura);
+
+  background: linear-gradient(270deg, #f8d7e3, #ffe4f0, #f9c9d7, #f2e9ec);
+  background-size: 800% 800%;
+  animation: gradientBG 12s ease infinite;
+}
+
+/* ===== Imagens sempre responsivas ===== */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== Logo ===== */
+.logo {
+  width: 120px;
+  height: auto;
+  border-radius: 50%;
+  border: 3px solid var(--cor-primaria);
+  box-shadow: 0 4px 12px rgba(168, 60, 115, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 18px rgba(168, 60, 115, 0.5);
+}
+
+/* ===== Header e Footer ===== */
+header, footer {
+  background-color: var(--cor-primaria);
+  color: var(--cor-clara);
+  padding: 20px;
+  text-align: center;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+header h1 {
+  margin: 10px 0 5px;
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+header .slogan {
+  font-style: italic;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: var(--cor-secundaria);
+}
+
+/* ===== Navegação ===== */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: var(--cor-secundaria);
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background: var(--cor-clara);
+  color: var(--cor-primaria);
+}
+
+/* ===== Conteúdo Principal ===== */
+main {
+  text-align: left;
+  padding: 40px;
+}
+
+main section {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ===== Cards ===== */
+.cards {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  flex: 1;
+  min-width: 220px;
+  background: var(--cor-clara);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* ===== Formulário ===== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+input, textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+button {
+  padding: 12px;
+  background-color: var(--cor-primaria);
+  color: var(--cor-clara);
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+button:hover {
+  background-color: var(--cor-hover);
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 1024px) {
+  main {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.8rem;
+    text-align: center;
+  }
+
+  .logo {
+    width: 90px;
+  }
+
+  main {
+    padding: 20px;
+    font-size: 1rem;
+  }
+
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cards {
+    flex-direction: column;
+  }
+
+  footer {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  nav a {
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  main {
+    padding: 15px;
+    font-size: 0.95rem;
+  }
+
+  button {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}
+
+/* ===== Animação Fundo ===== */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* ===== Menu Hambúrguer ===== */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--cor-clara);
+  margin-top: 10px;
+}
+
+/* Menu padrão */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+  transition: max-height 0.4s ease, opacity 0.4s ease;
+}

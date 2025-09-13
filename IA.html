@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Chat Amina</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #fdf6f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+header {
+  text-align: center;
+  padding: 20px;
+}
+header .logo {
+  width: 60px;
+  height: auto;
+}
+header h1 {
+  margin: 8px 0 4px;
+  color: #a83c73;
+}
+header .slogan {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 12px;
+}
+nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #a83c73;
+  font-weight: bold;
+}
+nav a:hover {
+  text-decoration: underline;
+}
+h2 {
+  color: #a83c73;
+  margin-bottom: 10px;
+}
+#chat {
+  width: 350px;
+  height: 400px;
+  border: 2px solid #a83c73;
+  border-radius: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.msg {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-radius: 15px;
+  max-width: 75%;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  animation: fadeIn 0.4s ease;
+}
+.user {
+  background: #e5d1e9;
+  align-self: flex-end;
+  text-align: right;
+}
+.amina {
+  background: #f8c9da;
+  color: #4a2b3d;
+  align-self: flex-start;
+}
+/* Animação de entrada */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Efeito de digitação */
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0;
+  padding: 6px 10px;
+  background: #f8c9da;
+  border-radius: 12px;
+  color: #4a2b3d;
+  font-size: 0.9rem;
+  width: fit-content;
+  animation: fadeIn 0.3s ease;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #4a2b3d;
+  border-radius: 50%;
+  animation: blink 1.4s infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.2; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1); }
+}
+#container {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+#entrada {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+button {
+  padding: 8px 12px;
+  background: #a83c73;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover {
+  background: #7b2d57;
+}
+</style>
+</head>
+<body>
+    <nav>
+      <button class="menu-toggle" onclick="document.querySelector('.menu').classList.toggle('show')">☰</button>
+      <div class="menu">
+        <a href="login.html">Login</a>
+        <a href="index.html">Início</a>
+        <a href="sobre.html">Sobre Nós</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="contato.html">Contato</a>
+        <a href="IA.html">AMINA sua amiga</a>
+      </div>
+    </nav>
+
+  <h2>Amina – Sua amiga de apoio</h2>
+  <div id="chat"></div>
+  <div id="container">
+    <input id="entrada" type="text" placeholder="Digite sua mensagem...">
+    <button onclick="enviar()">Enviar</button>
+  </div>
+
+<script>
+const chat = document.getElementById("chat");
+
+// Função para adicionar mensagens
+function adicionarMensagem(remetente, texto, classe) {
+  const msg = document.createElement("div");
+  msg.className = "msg " + classe;
+  msg.textContent = remetente + ": " + texto;
+  chat.appendChild(msg);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+// Amina responde com efeito "digitando..."
+function responder(texto) {
+  // Mostra aviso "digitando..."
+  const typing = document.createElement("div");
+  typing.className = "typing";
+  typing.innerHTML = `
+    <span>Amina</span>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  `;
+  chat.appendChild(typing);
+  chat.scrollTop = chat.scrollHeight;
+
+  // Define resposta padrão
+  let resposta = "Estou aqui para te ouvir.";
+  const t = texto.toLowerCase();
+
+  if (t.includes("oi") || t.includes("olá")) {
+    resposta = "Oi, eu sou a Amina. Estou aqui para apoiar você. Como está se sentindo?";
+  } else if (t.includes("triste")) {
+    resposta = "Sinto muito que esteja passando por isso. Quer conversar mais sobre o que está te deixando triste?";
+  } else if (t.includes("feliz")) {
+    resposta = "Fico feliz por você. Compartilhar bons momentos também é importante.";
+  } else if (t.includes("ajuda")) {
+    resposta = "Claro! Você pode me contar o que está acontecendo e eu vou tentar te apoiar da melhor forma possível.";
+  } else if (t.includes("tchau")) {
+    resposta = "Se cuida, você não está sozinha. Estarei aqui sempre que precisar.";
+  }
+
+  // Depois de 1.5s remove "digitando..." e mostra resposta
+  setTimeout(() => {
+    typing.remove();
+    adicionarMensagem("Amina", resposta, "amina");
+  }, 1500);
+}
+
+// Enviar mensagem do usuário
+function enviar() {
+  const input = document.getElementById("entrada");
+  const texto = input.value;
+  if (texto.trim() === "") return;
+  adicionarMensagem("Você", texto, "user");
+  responder(texto);
+  input.value = "";
+}
+
+// Mensagem inicial da Amina
+window.onload = () => {
+  adicionarMensagem("Amina", "Olá, eu sou a Amina. Estou aqui para conversar e apoiar você. Como você está hoje?", "amina");
+};
+</script>
+</body>
+</html>
